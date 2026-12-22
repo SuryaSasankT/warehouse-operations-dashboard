@@ -1,0 +1,12 @@
+item,n
+inventory items,488794
+inventory items received after the as-of date,229
+inventory items sold,180901
+inventory items sold after the as-of date,3403
+inventory items sold before they were received,0
+order lines,180901
+order lines shipped before they were ordered,35772
+order lines delivered before they were shipped,0
+order lines with a timestamp after the as-of date,4728
+order lines whose inventory item is marked sold,0
+order lines whose inventory item was received after the order,50647
