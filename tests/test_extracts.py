@@ -33,3 +33,14 @@ def test_order_lines_agree():
     lines = load.read("07_status_by_dc").lines.sum()
     assert load.read("05_fulfilment_by_dc").order_lines.sum() == lines
     assert load.read("04_monthly_flow").order_lines.sum() == lines
+
+
+def test_replenishment_inputs_agree():
+    rep = load.read("10_replenishment_inputs")
+    dc = load.read("02_dc_summary")
+    assert rep.units_on_hand.sum() == dc.units_on_hand.sum()
+    assert abs(rep.on_hand_cost.sum() - dc.on_hand_cost.sum()) < 10   # per-cell rounding to cents vs whole dollars
+    window = load.read("04_monthly_flow").query("'2026-06-01' <= month < '2026-12-01'")
+    assert rep.units_sold_window.sum() == window.units_sold.sum()
+    assert rep.units_received_window.sum() == window.units_received.sum()
+    assert (rep.avg_monthly_demand * 6 - rep.units_sold_window).abs().max() < 0.01
